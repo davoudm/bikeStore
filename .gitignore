@@ -1,0 +1,30 @@
+﻿# Backend (.NET)
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# Database & logs
+backend/src/BikeStore.Api/*.db
+backend/src/BikeStore.Api/*.db-shm
+backend/src/BikeStore.Api/*.db-wal
+logs/
+*.log
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+.angular/cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Local secrets
+backend/src/BikeStore.Api/appsettings.Development.json
+
