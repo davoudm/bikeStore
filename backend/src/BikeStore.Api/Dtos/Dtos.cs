@@ -63,3 +63,54 @@ public record DashboardStatsDto(
     List<RecentOrderDto> RecentOrders);
 
 public record RecentOrderDto(int Id, string OrderNumber, string CustomerName, decimal Total, string Status, DateTime CreatedAt);
+
+public class LandingStatItem
+{
+    public string Value { get; set; } = string.Empty;
+    public string Label { get; set; } = string.Empty;
+}
+
+public class LandingFeatureItem
+{
+    public string Icon { get; set; } = "✨";
+    public string Title { get; set; } = string.Empty;
+    public string Text { get; set; } = string.Empty;
+}
+
+public class LandingContentDto
+{
+    public string Badge { get; set; } = string.Empty;
+    public string HeroTitle { get; set; } = string.Empty;
+    public string HeroHighlight { get; set; } = string.Empty;
+    public string HeroAfter { get; set; } = string.Empty;
+    public string HeroSubtitle { get; set; } = string.Empty;
+    public string PrimaryCtaText { get; set; } = string.Empty;
+    public string PrimaryCtaLink { get; set; } = "/products";
+    public string SecondaryCtaText { get; set; } = string.Empty;
+    public string SecondaryCtaLink { get; set; } = "#benefits";
+    public string HeroImageUrl { get; set; } = string.Empty;
+    public string PrimaryColor { get; set; } = "#0f766e";
+    public string AccentColor { get; set; } = "#38bdf8";
+    public string BgColor { get; set; } = "#f3fbf8";
+    public List<LandingStatItem> Stats { get; set; } = new();
+    public string FeaturesTitle { get; set; } = string.Empty;
+    public string FeaturesSubtitle { get; set; } = string.Empty;
+    public List<LandingFeatureItem> Features { get; set; } = new();
+    public string ImpactBadge { get; set; } = string.Empty;
+    public string ImpactTitle { get; set; } = string.Empty;
+    public string ImpactText { get; set; } = string.Empty;
+    public List<LandingFeatureItem> ImpactItems { get; set; } = new();
+    public string StepsTitle { get; set; } = string.Empty;
+    public List<LandingFeatureItem> Steps { get; set; } = new();
+    public string CtaTitle { get; set; } = string.Empty;
+    public string CtaHighlight { get; set; } = string.Empty;
+    public string CtaText { get; set; } = string.Empty;
+}
+
+public record LandingTemplateInfoDto(string Key, string Name, string Description, string BadgeText);
+
+public record LandingPublicDto(string Template, LandingContentDto Content, DateTime? UpdatedAt);
+
+public record AdminLandingDto(string ActiveTemplate, Dictionary<string, LandingContentDto> Templates, List<LandingTemplateInfoDto> AvailableTemplates, DateTime? UpdatedAt);
+
+public record LandingSaveRequest(string ActiveTemplate, string TemplateKey, LandingContentDto Content);

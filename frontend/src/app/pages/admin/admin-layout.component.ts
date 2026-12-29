@@ -19,6 +19,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
           <a routerLink="/admin/products" routerLinkActive="active">محصولات</a>
           <a routerLink="/admin/categories" routerLinkActive="active">دسته‌بندی‌ها</a>
           <a routerLink="/admin/users" routerLinkActive="active">مشتریان</a>
+          <a routerLink="/admin/landing" routerLinkActive="active">لندینگ سایت 🎨</a>
         </nav>
       </aside>
       <div class="admin-content">

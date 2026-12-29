@@ -9,6 +9,17 @@ public static class DbSeeder
     {
         await db.Database.EnsureCreatedAsync();
 
+        // Ensure new tables exist even on databases created before they were added (EnsureCreated does not alter existing DBs)
+        await db.Database.ExecuteSqlRawAsync(@"
+CREATE TABLE IF NOT EXISTS ""SiteSettings"" (
+    ""Id"" INTEGER NOT NULL CONSTRAINT ""PK_SiteSettings"" PRIMARY KEY AUTOINCREMENT,
+    ""Key"" TEXT NOT NULL,
+    ""JsonValue"" TEXT NOT NULL,
+    ""UpdatedAt"" TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ""IX_SiteSettings_Key"" ON ""SiteSettings"" (""Key"");
+");
+
         if (!await db.Users.AnyAsync(u => u.Role == UserRole.Admin))
         {
             var adminEmail = config["Seed:AdminEmail"] ?? "admin@bikestore.local";

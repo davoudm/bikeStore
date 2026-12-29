@@ -142,3 +142,63 @@ export interface DashboardStats {
   lowStockProducts: number;
   recentOrders: { id: number; orderNumber: string; customerName: string; total: number; status: string; createdAt: string }[];
 }
+
+export interface LandingStatItem {
+  value: string;
+  label: string;
+}
+
+export interface LandingFeatureItem {
+  icon: string;
+  title: string;
+  text: string;
+}
+
+export interface LandingContent {
+  badge: string;
+  heroTitle: string;
+  heroHighlight: string;
+  heroAfter: string;
+  heroSubtitle: string;
+  primaryCtaText: string;
+  primaryCtaLink: string;
+  secondaryCtaText: string;
+  secondaryCtaLink: string;
+  heroImageUrl: string;
+  primaryColor: string;
+  accentColor: string;
+  bgColor: string;
+  stats: LandingStatItem[];
+  featuresTitle: string;
+  featuresSubtitle: string;
+  features: LandingFeatureItem[];
+  impactBadge: string;
+  impactTitle: string;
+  impactText: string;
+  impactItems: LandingFeatureItem[];
+  stepsTitle: string;
+  steps: LandingFeatureItem[];
+  ctaTitle: string;
+  ctaHighlight: string;
+  ctaText: string;
+}
+
+export interface LandingTemplateInfo {
+  key: string;
+  name: string;
+  description: string;
+  badgeText: string;
+}
+
+export interface LandingPublic {
+  template: string;
+  content: LandingContent;
+  updatedAt?: string | null;
+}
+
+export interface AdminLanding {
+  activeTemplate: string;
+  templates: Record<string, LandingContent>;
+  availableTemplates: LandingTemplateInfo[];
+  updatedAt?: string | null;
+}

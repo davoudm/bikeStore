@@ -13,6 +13,7 @@ public class AppDbContext : DbContext
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<Payment> Payments => Set<Payment>();
+    public DbSet<SiteSetting> SiteSettings => Set<SiteSetting>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -23,6 +24,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Product>().HasIndex(p => p.Slug).IsUnique();
         modelBuilder.Entity<Order>().HasIndex(o => o.OrderNumber).IsUnique();
         modelBuilder.Entity<Payment>().HasIndex(p => p.Authority);
+        modelBuilder.Entity<SiteSetting>().HasIndex(s => s.Key).IsUnique();
 
         modelBuilder.Entity<Product>()
             .HasOne(p => p.Category)

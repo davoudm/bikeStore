@@ -1,7 +1,7 @@
 ﻿import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Category, DashboardStats, Order, PagedResult, PaymentStartResponse, PaymentVerifyResponse, Product, User } from './models';
+import { AdminLanding, Category, DashboardStats, LandingContent, LandingPublic, Order, PagedResult, PaymentStartResponse, PaymentVerifyResponse, Product, User } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -46,4 +46,11 @@ export class ApiService {
   // Admin
   dashboard(): Observable<DashboardStats> { return this.http.get<DashboardStats>('/api/admin/dashboard'); }
   users(): Observable<any[]> { return this.http.get<any[]>('/api/admin/users'); }
+
+  // Landing (dynamic templates + content)
+  getLanding(): Observable<LandingPublic> { return this.http.get<LandingPublic>('/api/landing'); }
+  adminGetLanding(): Observable<AdminLanding> { return this.http.get<AdminLanding>('/api/admin/landing'); }
+  adminSaveLanding(payload: { activeTemplate: string; templateKey: string; content: LandingContent }): Observable<AdminLanding> {
+    return this.http.put<AdminLanding>('/api/admin/landing', payload);
+  }
 }

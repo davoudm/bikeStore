@@ -3,6 +3,7 @@ import { authGuard, adminGuard } from './core/auth.guard';
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent) },
+  { path: 'landing', loadComponent: () => import('./pages/landing/landing.component').then(m => m.LandingComponent) },
   { path: 'products', loadComponent: () => import('./pages/products/products.component').then(m => m.ProductsComponent) },
   { path: 'products/:slug', loadComponent: () => import('./pages/product-detail/product-detail.component').then(m => m.ProductDetailComponent) },
   { path: 'cart', loadComponent: () => import('./pages/cart/cart.component').then(m => m.CartComponent) },
@@ -23,6 +24,7 @@ export const routes: Routes = [
       { path: 'products', loadComponent: () => import('./pages/admin/products.component').then(m => m.AdminProductsComponent) },
       { path: 'categories', loadComponent: () => import('./pages/admin/categories.component').then(m => m.AdminCategoriesComponent) },
       { path: 'users', loadComponent: () => import('./pages/admin/users.component').then(m => m.AdminUsersComponent) },
+      { path: 'landing', loadComponent: () => import('./pages/admin/landing.component').then(m => m.AdminLandingComponent) },
     ]
   },
   { path: '**', redirectTo: '' }

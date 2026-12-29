@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from './core/auth.service';
@@ -22,9 +22,10 @@ import { ToastService } from './core/toast.service';
           <span></span><span></span><span></span>
         </button>
 
-        <nav class="nav" [class.open]="menuOpen">
+                <nav class="nav" [class.open]="menuOpen">
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen=false">خانه</a>
-          <a routerLink="/products" routerLinkActive="active" (click)="menuOpen=false">محصولات</a>
+          <a routerLink="/landing" routerLinkActive="active" (click)="menuOpen=false">سلامتی و هوای پاک</a>
+          <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen=false">محصولات</a>
           <a routerLink="/products" [queryParams]="{type:'Bicycle'}" (click)="menuOpen=false">دوچرخه‌ها</a>
           <a routerLink="/products" [queryParams]="{type:'Scooter'}" (click)="menuOpen=false">اسکوترها</a>
           <a routerLink="/track-order" routerLinkActive="active" (click)="menuOpen=false">پیگیری سفارش</a>
@@ -80,6 +81,7 @@ import { ToastService } from './core/toast.service';
         <div>
           <h4>دسترسی سریع</h4>
           <ul>
+            <li><a routerLink="/landing">سلامتی و هوای پاک</a></li>
             <li><a routerLink="/products">همه محصولات</a></li>
             <li><a routerLink="/products" [queryParams]="{type:'Bicycle'}">دوچرخه</a></li>
             <li><a routerLink="/products" [queryParams]="{type:'Scooter'}">اسکوتر</a></li>
