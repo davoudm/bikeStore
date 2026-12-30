@@ -13,6 +13,7 @@ import { EcoLandingComponent } from '../landing/templates/eco-landing.component'
 import { PulseLandingComponent } from '../landing/templates/pulse-landing.component';
 import { SkyLandingComponent } from '../landing/templates/sky-landing.component';
 import { MinimalLandingComponent } from '../landing/templates/minimal-landing.component';
+import { DavoudLandingComponent } from '../landing/templates/davoud-landing.component';
 
 type EditorTab = 'hero' | 'design' | 'features' | 'impact' | 'steps';
 type FeatureListKey = 'features' | 'impactItems' | 'steps';
@@ -23,7 +24,7 @@ type DeviceMode = 'desktop' | 'tablet' | 'mobile';
   standalone: true,
   imports: [
     CommonModule, FormsModule, RouterLink,
-    EcoLandingComponent, PulseLandingComponent, SkyLandingComponent, MinimalLandingComponent
+    EcoLandingComponent, PulseLandingComponent, SkyLandingComponent, MinimalLandingComponent, DavoudLandingComponent
   ],
   template: `
   <div class="page-head">
@@ -80,6 +81,15 @@ type DeviceMode = 'desktop' | 'tablet' | 'mobile';
               <div class="mk-lines"><i></i><i></i></div>
               <div class="mk-pill">🚴</div>
             </ng-container>
+            <ng-container *ngIf="m.key === 'davoudland'">
+              <div class="mk-sun"></div>
+              <svg class="mk-wind" viewBox="0 0 150 60" preserveAspectRatio="none">
+                <path d="M148 38 C100 24 60 22 4 36" fill="none" stroke="var(--tp)" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+                <path d="M142 48 C96 40 50 40 10 50" fill="none" stroke="var(--ta)" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+              </svg>
+              <div class="mk-rider">🚴‍♂️</div>
+              <div class="mk-road"></div>
+            </ng-container>
           </div>
           <div class="tpl-body">
             <div class="tpl-title-row">
@@ -124,6 +134,7 @@ type DeviceMode = 'desktop' | 'tablet' | 'mobile';
           <app-lp-pulse *ngIf="selectedKey==='pulse-3d'" [data]="draft" [interactive]="false"></app-lp-pulse>
           <app-lp-sky *ngIf="selectedKey==='sky-3d'" [data]="draft" [interactive]="false"></app-lp-sky>
           <app-lp-minimal *ngIf="selectedKey==='minimal-3d'" [data]="draft" [interactive]="false"></app-lp-minimal>
+          <app-lp-davoud *ngIf="selectedKey==='davoudland'" [data]="draft" [interactive]="false"></app-lp-davoud>
         </div>
       </div>
       <div class="pv-foot muted">در پیش‌نمایش، دکمه‌ها غیرفعال هستند تا هنگام ویرایش از پنل خارج نشوید. برای مشاهده صفحه واقعی از دکمه «مشاهده صفحه در سایت» استفاده کنید.</div>
@@ -250,7 +261,7 @@ type DeviceMode = 'desktop' | 'tablet' | 'mobile';
             <label>آدرس تصویر دلخواه (URL)</label>
             <input [(ngModel)]="draft.heroImageUrl" dir="ltr" placeholder="/assets/images/hero-bike.svg">
           </div>
-          <p class="input-hint">در قالب‌های «طبیعت سه‌بعدی»، «ضربان سلامت» و «آسمان پاک» تصویر دوچرخه به‌صورت گرافیک سه‌بعدی اختصاصی هر قالب رسم می‌شود؛ تصویر انتخابی شما در قالب «مینیمال لوکس» به صورت معلق سه‌بعدی نمایش داده می‌شود.</p>
+          <p class="input-hint">در قالب‌های «طبیعت سه‌بعدی»، «ضربان سلامت»، «آسمان پاک» و «لندینگ داوود» تصویر و صحنه به‌صورت گرافیک و انیمیشن سه‌بعدی اختصاصی هر قالب رسم می‌شود؛ تصویر انتخابی شما در قالب «مینیمال لوکس» به صورت معلق سه‌بعدی نمایش داده می‌شود.</p>
         </div>
 
         <!-- TAB: FEATURES -->
@@ -430,7 +441,7 @@ type DeviceMode = 'desktop' | 'tablet' | 'mobile';
     .hint { font-size:12.5px; }
 
     /* Template gallery */
-    .tpl-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; }
+    .tpl-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:16px; }
     .tpl-body { padding:14px 16px 16px; }
     .tpl-title-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
     .tpl-title-row h3 { margin:0; font-size:16.5px; }
@@ -512,8 +523,10 @@ type DeviceMode = 'desktop' | 'tablet' | 'mobile';
     .dirty-note { color:#b7791f; font-size:13px; font-weight:600; }
 
     @media (max-width: 1050px) {
-      .tpl-grid { grid-template-columns:1fr; }
       .form-grid-3 { grid-template-columns:1fr; }
+    }
+    @media (max-width: 620px) {
+      .tpl-grid { grid-template-columns:1fr; }
     }
     @media (max-width: 700px) {
       .icon-title-row { flex-wrap:wrap; }

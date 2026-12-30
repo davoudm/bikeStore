@@ -7,11 +7,12 @@ import { EcoLandingComponent } from './templates/eco-landing.component';
 import { PulseLandingComponent } from './templates/pulse-landing.component';
 import { SkyLandingComponent } from './templates/sky-landing.component';
 import { MinimalLandingComponent } from './templates/minimal-landing.component';
+import { DavoudLandingComponent } from './templates/davoud-landing.component';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, EcoLandingComponent, PulseLandingComponent, SkyLandingComponent, MinimalLandingComponent],
+  imports: [CommonModule, EcoLandingComponent, PulseLandingComponent, SkyLandingComponent, MinimalLandingComponent, DavoudLandingComponent],
   template: `
   <div class="lp-page">
     <ng-container *ngIf="!loading; else skeletonTpl">
@@ -19,6 +20,7 @@ import { MinimalLandingComponent } from './templates/minimal-landing.component';
       <app-lp-pulse *ngIf="templateKey === 'pulse-3d'" [data]="content"></app-lp-pulse>
       <app-lp-sky *ngIf="templateKey === 'sky-3d'" [data]="content"></app-lp-sky>
       <app-lp-minimal *ngIf="templateKey === 'minimal-3d'" [data]="content"></app-lp-minimal>
+      <app-lp-davoud *ngIf="templateKey === 'davoudland'" [data]="content"></app-lp-davoud>
       <!-- fallback for unknown template key -->
       <app-lp-eco *ngIf="!isKnownTemplate" [data]="content"></app-lp-eco>
     </ng-container>
@@ -46,7 +48,7 @@ export class LandingComponent implements OnInit {
   constructor(private api: ApiService) {}
 
   get isKnownTemplate(): boolean {
-    return ['eco-3d', 'pulse-3d', 'sky-3d', 'minimal-3d'].includes(this.templateKey);
+    return ['eco-3d', 'pulse-3d', 'sky-3d', 'minimal-3d', 'davoudland'].includes(this.templateKey);
   }
 
   ngOnInit(): void {

@@ -510,10 +510,11 @@
    Container-responsive rules (works for real screen + admin preview!)
    ========================================================= */
 @container (max-width: 1020px) {
-  .lp-eco-hero-inner, .lp-pulse-hero-inner, .lp-sky-hero-inner, .lp-eco-impact-grid, .lp-pulse-impact-box, .lp-sky-impact-grid, .lp-min-impact {
+  .lp-eco-hero-inner, .lp-pulse-hero-inner, .lp-sky-hero-inner, .lp-eco-impact-grid, .lp-pulse-impact-box, .lp-sky-impact-grid, .lp-min-impact, .lp-dav-hero-inner, .lp-dav-impact-grid {
     grid-template-columns: 1fr;
   }
-  .lp-eco-scene-wrap, .lp-pulse-scene-wrap, .lp-iso-wrap { order: -1; min-height: 450px; }
+  .lp-eco-scene-wrap, .lp-pulse-scene-wrap, .lp-iso-wrap, .lp-dav-scene-wrap { order: -1; }
+  .lp-eco-scene-wrap, .lp-pulse-scene-wrap, .lp-iso-wrap { min-height: 450px; }
   .lp-bento-card.sp4, .lp-bento-card.sp3 { grid-column: span 3; }
 }
 
@@ -579,3 +580,424 @@
 .th-minimal-3d .mk-lines { position:absolute; right:24px; bottom:22px; width:44%; display:flex; flex-direction:column; gap:7px; }
 .th-minimal-3d .mk-lines i { height:6px; border-radius:4px; background:#d6d0c2; display:block; } .th-minimal-3d .mk-lines i:last-child { width:65%; }
 .th-minimal-3d .mk-pill { position:absolute; left:22px; top:46px; width:92px; height:54px; border-radius:16px; background:#fff; box-shadow:0 14px 28px rgba(0,0,0,.1); display:flex; align-items:center; justify-content:center; font-size:30px; transform:rotate(-8deg); }
+
+.th-davoudland { background:linear-gradient(180deg, var(--tb) 0%, #ffffff 100%); }
+.th-davoudland .mk-sun { position:absolute; width:26px; height:26px; border-radius:50%; right:34px; top:34px; background:radial-gradient(circle at 35% 35%, #fef08a, var(--ta)); box-shadow:0 0 0 7px color-mix(in srgb, var(--ta) 16%, transparent); }
+.th-davoudland .mk-wind { position:absolute; right:8px; top:54px; width:58%; height:50px; overflow:visible; }
+.th-davoudland .mk-rider { position:absolute; left:34px; top:48px; font-size:46px; line-height:1; filter:drop-shadow(0 8px 12px color-mix(in srgb, var(--tp) 30%, transparent)); }
+.th-davoudland .mk-road { position:absolute; bottom:16px; left:20px; right:20px; height:13px; border-radius:99px; background:linear-gradient(90deg, rgba(100,116,139,.12), rgba(100,116,139,.28)); border-bottom:3px solid color-mix(in srgb, var(--tp) 45%, transparent); }
+
+/* =========================================================
+   5) DAVOUDLAND — لندینگ داوود (Cyclist + Clean Air Trail 3D)
+   ========================================================= */
+.lp-dav { background: #ffffff; color: #142c25; }
+
+.lp-dav-hero {
+  position: relative; padding: 58px 0 24px;
+  background: linear-gradient(180deg, var(--lp-bg) 0%, #ffffff 94%);
+  overflow: hidden;
+}
+.lp-dav-hero-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lp-dav-blob { position: absolute; border-radius: 50%; filter: blur(24px); }
+.lp-dav-blob.db1 { width: 460px; height: 460px; top: -120px; left: -100px; background: radial-gradient(circle, color-mix(in srgb, var(--lp-accent) 24%, transparent), transparent 70%); }
+.lp-dav-blob.db2 { width: 420px; height: 420px; bottom: -80px; right: -60px; background: radial-gradient(circle, color-mix(in srgb, var(--lp-primary) 24%, transparent), transparent 70%); }
+.lp-dav-mesh {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--lp-primary) 16%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 45%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 45%, #000 25%, transparent 100%);
+}
+
+.lp-dav-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 28px; align-items: center; position: relative; }
+.lp-dav-hero-copy { position: relative; z-index: 2; min-width: 0; }
+.lp-dav h1 { margin: 0 0 20px; font-size: clamp(32px, 4.3vw, 54px); line-height: 1.36; font-weight: 800; letter-spacing: -0.5px; color: #102a23; }
+.lp-dav h1 .lp-grad { display: inline-block; max-width: 100%; }
+.lp-dav .lp-lead { font-size: 17px; line-height: 2; color: #4d675f; margin: 0 0 28px; max-width: 580px; }
+.lp-dav-stats { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 34px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--lp-primary) 16%, transparent); }
+.lp-dav-stat strong { display: block; font-size: 26px; font-weight: 800; color: var(--lp-primary); line-height: 1.3; }
+.lp-dav-stat span { display: block; font-size: 12.5px; color: #5c756d; margin-top: 4px; }
+.lp-dav-scroll-row { display: flex; justify-content: center; position: relative; z-index: 2; }
+
+/* 3D Stage */
+.lp-dav-scene-wrap {
+  perspective: 1150px; perspective-origin: 50% 44%;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 536px; position: relative; min-width: 0;
+  animation: lpDavSceneFade .7s ease-out both;
+}
+.lp-dav-zoom { width: 560px; height: 520px; flex: 0 0 auto; position: relative; transform-style: preserve-3d; transform-origin: 50% 50%; }
+.lp-dav-tilt { position: relative; width: 560px; height: 520px; transform-style: preserve-3d; }
+
+/* Atmosphere */
+.lp-dav-skyglow { position: absolute; inset: 4% 2% 12%; border-radius: 50%; background: radial-gradient(circle at 45% 42%, color-mix(in srgb, var(--lp-primary) 30%, transparent), color-mix(in srgb, var(--lp-accent) 20%, transparent) 45%, transparent 72%); transform: translateZ(-155px) scale(1.25); pointer-events: none; }
+.lp-dav-sun-wrap { position: absolute; left: 148px; top: 14px; width: 124px; height: 124px; transform: translateZ(-125px); transform-style: preserve-3d; pointer-events: none; }
+.lp-dav-sun { position: absolute; inset: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #fffbeb, #fde68a 55%, color-mix(in srgb, var(--lp-accent) 65%, #fde047)); box-shadow: 0 0 46px rgba(253, 224, 71, .55), 0 0 90px color-mix(in srgb, var(--lp-accent) 30%, transparent); }
+.lp-dav-sun-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--lp-accent) 38%, transparent); }
+.lp-dav-sun-ring.r1 { animation: lpRingTilt 18s linear infinite; }
+.lp-dav-sun-ring.r2 { inset: -14px; border-style: dashed; border-color: color-mix(in srgb, var(--lp-primary) 28%, transparent); animation: lpRingTiltR 24s linear infinite; }
+
+.lp-dav-city { position: absolute; left: -24px; width: 620px; height: 135px; pointer-events: none; }
+.lp-dav-city.lc-far { bottom: 112px; fill: color-mix(in srgb, var(--lp-accent) 16%, #dfece8); transform: translateZ(-120px); }
+.lp-dav-city.lc-near { bottom: 95px; fill: color-mix(in srgb, var(--lp-primary) 13%, #d3e7df); transform: translateZ(-92px); }
+
+.lp-dav-cloud { position: absolute; height: 24px; border-radius: 99px; background: rgba(255,255,255,.9); box-shadow: 0 8px 22px rgba(14, 165, 233, .1); pointer-events: none; }
+.lp-dav-cloud::before, .lp-dav-cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.lp-dav-cloud.cc1 { width: 92px; left: 46px; top: 128px; transform: translateZ(-78px); animation: lpDavCloudA 9s ease-in-out infinite; }
+.lp-dav-cloud.cc1::before { width: 38px; height: 38px; top: -18px; left: 16px; }
+.lp-dav-cloud.cc1::after { width: 28px; height: 28px; top: -12px; right: 16px; }
+.lp-dav-cloud.cc2 { width: 76px; right: 18px; top: 196px; transform: translateZ(-60px); animation: lpDavCloudB 11s ease-in-out infinite; }
+.lp-dav-cloud.cc2::before { width: 32px; height: 32px; top: -15px; left: 14px; }
+.lp-dav-cloud.cc2::after { width: 24px; height: 24px; top: -10px; right: 12px; }
+
+/* Perspective road (z=0 line at scene y = 406px) */
+.lp-dav-ground-wrap { position: absolute; left: -110px; width: 780px; top: 406px; height: 0; transform-style: preserve-3d; pointer-events: none; }
+.lp-dav-ground {
+  position: absolute; left: 0; right: 0; top: -250px; height: 600px;
+  transform-origin: 50% 250px; transform: rotateX(74deg);
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(226,240,234,.7) 24%, #e3efe9 50%, #eef7f3 100%);
+  border-radius: 28px;
+}
+.lp-dav-lane {
+  position: absolute; left: 0; right: 0; top: 182px; height: 148px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lp-primary) 14%, #ffffff), color-mix(in srgb, var(--lp-primary) 26%, #ffffff));
+  border-top: 4px solid color-mix(in srgb, var(--lp-primary) 45%, transparent);
+  border-bottom: 4px solid color-mix(in srgb, var(--lp-primary) 45%, transparent);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--lp-primary) 14%, transparent);
+}
+.lp-dav-lane-glow {
+  position: absolute; left: 0; right: 0; top: 248px; height: 14px;
+  background-image: repeating-linear-gradient(90deg, #ffffff 0 46px, transparent 46px 92px);
+  background-size: 184px 100%; background-repeat: repeat-x;
+  opacity: .85; animation: lpDavRoadMove .9s linear infinite;
+}
+.lp-dav-smog-patch {
+  position: absolute; right: 30px; top: 196px; width: 150px; height: 118px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(120, 133, 145, .2), transparent 70%);
+  filter: blur(8px); animation: lpDavSmogFade 5s ease-in-out infinite;
+}
+
+/* Wind & clean-air wake */
+.lp-dav-wind { position: absolute; left: 0; top: 0; width: 560px; height: 500px; pointer-events: none; overflow: visible; }
+.lp-dav-wind.w-back { transform: translateZ(-36px); }
+.lp-dav-wind.w-front { transform: translateZ(86px); }
+.lp-dav-wind .wb1 { animation: lpDavRibbonPulse 3.4s ease-in-out infinite; }
+.lp-dav-wind .wb3 { animation: lpDavRibbonPulse 4.1s ease-in-out infinite reverse; }
+.flow-dash { stroke-dasharray: 90 46; animation: lpDavFlow 1.6s linear infinite; }
+.flow-dash.d2 { animation-duration: 1.35s; animation-delay: -.4s; }
+.flow-dash.d3 { animation-duration: 1.9s; animation-delay: -.8s; }
+.flow-dash.slow { animation-duration: 2.6s; }
+
+.lp-dav-wake-items { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.lp-dav-mist { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(148, 163, 184, .38), rgba(148, 163, 184, 0) 70%); filter: blur(4px); }
+.lp-dav-mist.m1 { left: 4px; top: 280px; width: 92px; height: 66px; --mz: -14px; transform: translateZ(-14px); animation: lpDavMistDissolve 4.6s ease-in-out infinite; }
+.lp-dav-mist.m2 { left: 34px; top: 196px; width: 74px; height: 58px; --mz: 18px; transform: translateZ(18px); animation: lpDavMistDissolve 5.3s ease-in-out infinite -2.1s; }
+
+.lp-dav-leaf { position: absolute; overflow: visible; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--lp-primary) 28%, transparent)); }
+.lp-dav-leaf.lf1 { left: 126px; top: 222px; width: 27px; height: 27px; --z: 42px; animation: lpDavLeafFloat 4.4s ease-in-out infinite; }
+.lp-dav-leaf.lf2 { left: 58px; top: 284px; width: 22px; height: 22px; --z: 76px; animation: lpDavLeafFloat 5.1s ease-in-out infinite -1.4s; }
+.lp-dav-leaf.lf3 { left: 96px; top: 164px; width: 24px; height: 24px; --z: 24px; animation: lpDavLeafFloat 4.8s ease-in-out infinite -2.6s; }
+.lp-dav-leaf.lf4 { left: 34px; top: 356px; width: 28px; height: 28px; --z: 96px; animation: lpDavLeafFloat 5.6s ease-in-out infinite -3.2s; }
+
+.lp-dav-bubble {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 14%, rgba(255,255,255,.2) 32%, color-mix(in srgb, var(--lp-accent) 26%, transparent) 80%);
+  border: 1.5px solid color-mix(in srgb, var(--lp-accent) 55%, transparent);
+  box-shadow: inset 0 0 8px rgba(255,255,255,.7), 0 4px 14px color-mix(in srgb, var(--lp-accent) 18%, transparent);
+}
+.lp-dav-bubble.b1 { left: 148px; top: 286px; width: 26px; height: 26px; --z: 50px; animation: lpDavBubbleRise 4.2s ease-in-out infinite; }
+.lp-dav-bubble.b2 { left: 92px; top: 248px; width: 18px; height: 18px; --z: 84px; animation: lpDavBubbleRise 3.7s ease-in-out infinite -1.2s; }
+.lp-dav-bubble.b3 { left: 60px; top: 328px; width: 32px; height: 32px; --z: 30px; animation: lpDavBubbleRise 5s ease-in-out infinite -2.4s; }
+.lp-dav-bubble.b4 { left: 140px; top: 356px; width: 15px; height: 15px; --z: 105px; animation: lpDavBubbleRise 3.4s ease-in-out infinite -.6s; }
+
+.lp-dav-spark { position: absolute; font-size: 22px; line-height: 1; color: var(--lp-primary); text-shadow: 0 0 12px color-mix(in srgb, var(--lp-primary) 50%, transparent); }
+.lp-dav-spark.s1 { left: 112px; top: 202px; --z: 68px; animation: lpDavTwinkle 2.4s ease-in-out infinite; }
+.lp-dav-spark.s2 { left: 38px; top: 262px; font-size: 16px; --z: 110px; color: var(--lp-accent); animation: lpDavTwinkle 2.9s ease-in-out infinite -1.3s; }
+
+/* Cyclist */
+.lp-dav-rider-enter { position: absolute; inset: 0; transform-style: preserve-3d; animation: lpDavRideIn 2s cubic-bezier(.2, .85, .3, 1) both; }
+.lp-dav-rider-bob { position: absolute; inset: 0; transform-style: preserve-3d; animation: lpDavBob .9s ease-in-out infinite; }
+.lp-dav-rider-svg { position: absolute; left: 0; top: 92px; width: 560px; height: 360px; overflow: visible; }
+
+.lp-dav-fill-p { fill: var(--lp-primary); }
+.lp-dav-fill-a { fill: var(--lp-accent); }
+.lp-dav-stroke-p { stroke: var(--lp-primary); }
+.lp-dav-stroke-a { stroke: var(--lp-accent); }
+.lp-dav-stroke-pd { stroke: color-mix(in srgb, var(--lp-primary) 70%, #0f172a); }
+.lp-dav-beam { animation: lpDavBeamPulse 2.2s ease-in-out infinite; }
+.lp-dav-scarf { transform-origin: 306px 90px; transform-box: view-box; animation: lpDavScarf .9s ease-in-out infinite alternate; }
+
+.lp-dav-wheel-rw { transform-origin: 170px 262px; transform-box: view-box; animation: lpDavSpin .9s linear infinite; }
+.lp-dav-wheel-fw { transform-origin: 390px 262px; transform-box: view-box; animation: lpDavSpin .9s linear infinite; }
+.lp-dav-crank-near { transform-origin: 262px 262px; transform-box: view-box; animation: lpDavCrankSpin 1.8s linear infinite; }
+.lp-dav-crank-far { transform-origin: 262px 262px; transform-box: view-box; animation: lpDavCrankSpin 1.8s linear infinite; }
+
+.lp-dav-thigh-n { transform-origin: 218px 138px; transform-box: view-box; animation: lpDavThighN 1.8s linear infinite; }
+.lp-dav-shin-n { transform-origin: 218px 217px; transform-box: view-box; animation: lpDavShinN 1.8s linear infinite; }
+.lp-dav-shoe-n { transform-origin: 218px 298px; transform-box: view-box; animation: lpDavShoeN 1.8s linear infinite; }
+.lp-dav-thigh-f { transform-origin: 211px 141px; transform-box: view-box; animation: lpDavThighF 1.8s linear infinite; }
+.lp-dav-shin-f { transform-origin: 211px 220px; transform-box: view-box; animation: lpDavShinF 1.8s linear infinite; }
+.lp-dav-shoe-f { transform-origin: 211px 301px; transform-box: view-box; animation: lpDavShoeF 1.8s linear infinite; }
+
+/* Floating 3D HUD cards */
+.lp-dav-hud {
+  position: absolute; border-radius: 18px; background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 18px 38px rgba(16, 60, 45, .14), 0 2px 6px rgba(16, 60, 45, .05);
+  pointer-events: none;
+}
+.lp-dav-hud.hud-aqi { right: 12px; top: 16px; --z: 105px; padding: 11px 15px; display: flex; align-items: center; gap: 10px; animation: lpDavHudFloat 5s ease-in-out infinite; }
+.hud-aqi .aqi-dot { width: 11px; height: 11px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 5px rgba(34, 197, 94, .16); flex-shrink: 0; }
+.hud-aqi strong { display: block; font-size: 13.5px; font-weight: 800; color: #14332a; }
+.hud-aqi span:not(.aqi-dot) { display: block; font-size: 11px; color: #5b756c; margin-top: 2px; }
+
+.lp-dav-hud.hud-stat { padding: 11px 15px; min-width: 122px; }
+.lp-dav-hud.hud-stat strong { display: block; font-size: 20px; font-weight: 800; color: var(--lp-primary); line-height: 1.25; }
+.lp-dav-hud.hud-stat span { display: block; font-size: 11px; color: #567068; margin-top: 3px; line-height: 1.5; }
+.lp-dav-hud.hs0 { left: 2px; top: 58px; --z: 92px; animation: lpDavHudFloat 5.6s ease-in-out infinite -.8s; }
+.lp-dav-hud.hs1 { left: 16px; bottom: 8px; --z: 118px; animation: lpDavHudFloat 5.2s ease-in-out infinite -2s; }
+
+.lp-dav-hud.hud-trail-tag { left: 4px; top: 238px; --z: 64px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; color: var(--lp-primary); display: flex; align-items: center; gap: 6px; border-color: color-mix(in srgb, var(--lp-primary) 24%, #fff); animation: lpDavHudFloat 4.4s ease-in-out infinite -1.5s; }
+.hud-trail-tag .tag-leaf { font-size: 16px; }
+
+/* Features */
+.lp-dav-features-sec { background: linear-gradient(180deg, #ffffff 0%, var(--lp-bg) 100%); }
+.lp-dav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.lp-dav-fcard {
+  background: rgba(255, 255, 255, .92); border: 1px solid color-mix(in srgb, var(--lp-primary) 14%, #e6efec);
+  border-radius: 26px; padding: 30px 26px; position: relative; overflow: hidden;
+  box-shadow: 0 14px 34px rgba(20, 60, 45, .06);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.lp-dav-fcard::after { content: ""; position: absolute; left: -40px; bottom: -40px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--lp-accent) 12%, transparent), transparent 70%); pointer-events: none; }
+.lp-dav-fcard:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--lp-primary) 35%, transparent); box-shadow: 0 24px 48px color-mix(in srgb, var(--lp-primary) 14%, transparent); }
+.lp-dav-fcard .fc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.lp-dav-fcard .fc-wave { width: 64px; height: 20px; color: var(--lp-primary); opacity: .55; display: inline-block; }
+.lp-dav-fcard .fc-wave svg { width: 100%; height: 100%; display: block; }
+.lp-dav-fcard h3 { margin: 0 0 10px; font-size: 20px; font-weight: 800; color: #14332a; }
+.lp-dav-fcard p { margin: 0; font-size: 14.5px; line-height: 1.95; color: #566f67; }
+
+/* Impact */
+.lp-dav-impact-sec { background: linear-gradient(180deg, var(--lp-bg), #ffffff); }
+.lp-dav-impact-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 44px; align-items: center; }
+.lp-dav-orbit-wrap { perspective: 1050px; display: flex; align-items: center; justify-content: center; min-height: 400px; position: relative; }
+.lp-dav-orbit-stage { position: relative; width: 340px; height: 340px; transform-style: preserve-3d; }
+.lp-dav-disc {
+  position: absolute; inset: 0; border-radius: 50%; transform: rotateX(66deg); transform-style: preserve-3d;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lp-primary) 20%, #ffffff) 0%, color-mix(in srgb, var(--lp-primary) 9%, transparent) 55%, transparent 74%);
+  border: 2px dashed color-mix(in srgb, var(--lp-primary) 30%, transparent);
+  box-shadow: 0 30px 60px color-mix(in srgb, var(--lp-primary) 14%, transparent);
+}
+.lp-dav-disc .disc-ring { position: absolute; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--lp-accent) 32%, transparent); }
+.lp-dav-disc .disc-ring.dr1 { inset: 44px; }
+.lp-dav-disc .disc-ring.dr2 { inset: 88px; border-style: solid; border-color: color-mix(in srgb, var(--lp-primary) 26%, transparent); }
+.lp-dav-orb-core {
+  position: absolute; top: 50%; left: 50%; width: 122px; height: 122px; margin: -61px 0 0 -61px;
+  border-radius: 50%; background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--lp-primary) 60%, #ffffff), var(--lp-primary) 55%, color-mix(in srgb, var(--lp-primary) 65%, var(--lp-accent)));
+  color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-shadow: 0 24px 48px color-mix(in srgb, var(--lp-primary) 38%, transparent), inset 0 -8px 20px rgba(0,0,0,.14);
+  --z: 74px; animation: lpDavCoreFloat 4.5s ease-in-out infinite;
+}
+.lp-dav-orb-core .core-ico { font-size: 38px; line-height: 1; }
+.lp-dav-orb-core strong { font-size: 16px; font-weight: 800; }
+.lp-dav-orb-chip {
+  position: absolute; width: 58px; height: 58px; border-radius: 18px; background: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
+  box-shadow: 0 16px 32px rgba(18, 55, 42, .13); border: 1px solid rgba(255,255,255,.9);
+}
+.lp-dav-orb-chip.oc1 { top: 24px; right: 14px; --z: 105px; animation: lpDavHudFloat 4.6s ease-in-out infinite; }
+.lp-dav-orb-chip.oc2 { bottom: 38px; right: -8px; --z: 66px; animation: lpDavHudFloat 5.2s ease-in-out infinite -1.6s; }
+.lp-dav-orb-chip.oc3 { top: 108px; left: -12px; --z: 122px; animation: lpDavHudFloat 4.9s ease-in-out infinite -3s; }
+.lp-dav-orb-stat {
+  position: absolute; bottom: 10px; left: -6px; padding: 12px 16px; border-radius: 18px; background: rgba(255,255,255,.95);
+  box-shadow: 0 16px 34px rgba(18, 55, 42, .12); border: 1px solid color-mix(in srgb, var(--lp-primary) 18%, #fff);
+  max-width: 190px; --z: 95px; animation: lpDavHudFloat 5.4s ease-in-out infinite -.9s;
+}
+.lp-dav-orb-stat strong { display: block; font-size: 22px; font-weight: 800; color: var(--lp-primary); line-height: 1.3; }
+.lp-dav-orb-stat span { display: block; font-size: 11.5px; color: #5c756d; margin-top: 3px; line-height: 1.6; }
+
+.lp-dav-timeline { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 16px; }
+.lp-dav-timeline li { display: flex; align-items: flex-start; gap: 16px; background: rgba(255,255,255,.78); border: 1px solid color-mix(in srgb, var(--lp-primary) 12%, transparent); border-radius: 20px; padding: 16px 18px; }
+.lp-dav-timeline .tl-ico { width: 48px; height: 48px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 6px 16px rgba(20, 60, 45, .07); }
+.lp-dav-timeline strong { display: block; font-size: 16.5px; font-weight: 800; color: #14332a; margin-bottom: 4px; }
+.lp-dav-timeline p { margin: 0; font-size: 14px; line-height: 1.9; color: #567068; }
+
+/* Steps */
+.lp-dav-steps-sec { background: #ffffff; }
+.lp-dav-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; position: relative; }
+.lp-dav-step {
+  position: relative; background: linear-gradient(180deg, var(--lp-bg) 0%, #ffffff 85%);
+  border: 1px solid color-mix(in srgb, var(--lp-primary) 14%, #e8f1ee); border-radius: 26px; padding: 26px 24px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.lp-dav-step:hover { transform: translateY(-4px); box-shadow: 0 18px 36px color-mix(in srgb, var(--lp-primary) 11%, transparent); }
+.lp-dav-step .st-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.lp-dav-step .st-ico { width: 58px; height: 58px; border-radius: 18px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 10px 22px rgba(20, 60, 45, .08); }
+.lp-dav-step .st-num { font-size: 32px; font-weight: 800; color: color-mix(in srgb, var(--lp-primary) 42%, transparent); line-height: 1; }
+.lp-dav-step h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #14332a; }
+.lp-dav-step p { margin: 0; font-size: 14.5px; line-height: 1.9; color: #567068; }
+
+/* Final CTA */
+.lp-dav-cta-wrap { padding: 20px 0 88px; background: linear-gradient(180deg, #ffffff, var(--lp-bg)); }
+.lp-dav-cta {
+  position: relative; overflow: hidden; border-radius: 34px; padding: 56px 44px; text-align: center; color: #fff;
+  background: linear-gradient(125deg, var(--lp-primary) 0%, color-mix(in srgb, var(--lp-primary) 55%, var(--lp-accent)) 55%, var(--lp-accent) 100%);
+  box-shadow: 0 28px 60px color-mix(in srgb, var(--lp-primary) 26%, transparent);
+}
+.lp-dav-cta .cta-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lp-dav-cta .cta-content { position: relative; z-index: 1; }
+.lp-dav-cta h2 { margin: 0 0 12px; font-size: clamp(26px, 3.6vw, 42px); font-weight: 800; color: #fff; line-height: 1.4; }
+.lp-dav-cta h2 span { color: #e0fbea; }
+.lp-dav-cta p { margin: 0 auto 28px; color: rgba(255, 255, 255, .9); font-size: 16px; line-height: 1.95; max-width: 600px; }
+.lp-dav-cta .cta-btns { justify-content: center; }
+.lp-dav-cta-btn { background: #ffffff; color: var(--lp-primary) !important; box-shadow: 0 12px 28px rgba(0, 0, 0, .14); }
+.lp-dav-cta-ghost { background: rgba(255, 255, 255, .12); color: #fff !important; border-color: rgba(255, 255, 255, .5); }
+.lp-dav-cta-ghost:hover { background: rgba(255, 255, 255, .2); border-color: #fff; }
+
+/* Responsive container rules for davoudland */
+@container (max-width: 1060px) {
+  .lp-dav-zoom { transform: scale(.9); }
+  .lp-dav-scene-wrap { min-height: 498px; }
+}
+@container (max-width: 1020px) {
+  .lp-dav .lp-dav-hero-inner,
+  .lp-dav .lp-dav-impact-grid { grid-template-columns: 1fr; }
+  .lp-dav-scene-wrap { min-height: 520px; order: -1; }
+  .lp-dav-zoom { transform: scale(1); }
+  .lp-dav-hero-inner { gap: 12px; }
+  .lp-dav-impact-grid { gap: 24px; }
+  .lp-dav-hero-copy { max-width: 740px; margin-inline: auto; text-align: center; }
+  .lp-dav-hero-copy .lp-actions, .lp-dav-hero-copy .lp-dav-stats { justify-content: center; }
+  .lp-dav .lp-lead { margin-inline: auto; }
+}
+@container (max-width: 600px) {
+  .lp-dav-zoom { transform: scale(.88); }
+  .lp-dav-scene-wrap { min-height: 466px; }
+}
+@container (max-width: 480px) {
+  .lp-dav-zoom { transform: scale(.72); }
+  .lp-dav-scene-wrap { min-height: 384px; }
+  .lp-dav-hero { padding: 34px 0 20px; }
+}
+@container (max-width: 370px) {
+  .lp-dav-zoom { transform: scale(.6); }
+  .lp-dav-scene-wrap { min-height: 322px; }
+}
+@container (max-width: 340px) {
+  .lp-dav-zoom { transform: scale(.49); }
+  .lp-dav-scene-wrap { min-height: 266px; }
+}
+@container (max-width: 640px) {
+  .lp-dav h1 { font-size: 32px; }
+  .lp-dav .lp-lead { font-size: 15px; line-height: 1.95; margin-bottom: 22px; }
+  .lp-dav-stats { gap: 16px 24px; margin-top: 24px; padding-top: 18px; }
+  .lp-dav-stat strong { font-size: 21px; }
+  .lp-dav-stat span { font-size: 11.5px; }
+  .lp-dav-cards { grid-template-columns: 1fr; gap: 18px; }
+  .lp-dav-fcard { padding: 24px 20px; }
+  .lp-dav-steps { grid-template-columns: 1fr; gap: 18px; }
+  .lp-dav-orbit-wrap { min-height: 340px; }
+  .lp-dav-orbit-stage { width: 290px; height: 290px; }
+  .lp-dav-orb-core { width: 108px; height: 108px; margin: -54px 0 0 -54px; }
+  .lp-dav-orb-core .core-ico { font-size: 32px; }
+  .lp-dav-orb-chip { width: 50px; height: 50px; font-size: 22px; border-radius: 15px; }
+  .lp-dav-orb-chip.oc2 { right: -4px; }
+  .lp-dav-orb-chip.oc3 { left: -4px; }
+  .lp-dav-orb-stat { max-width: 160px; padding: 10px 13px; left: -2px; }
+  .lp-dav-orb-stat strong { font-size: 18px; }
+  .lp-dav-timeline li { padding: 14px; gap: 12px; }
+  .lp-dav-timeline .tl-ico { width: 42px; height: 42px; font-size: 21px; }
+  .lp-dav-cta { padding: 34px 20px; border-radius: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-dav *, .lp-dav *::before, .lp-dav *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Keyframes for davoudland */
+@keyframes lpDavSceneFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lpDavRideIn {
+  0% { transform: translate3d(-190px, -32px, -270px) scale(.66); }
+  62% { transform: translate3d(14px, 2px, 10px) scale(1.02); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes lpDavBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes lpDavSpin { to { transform: rotate(360deg); } }
+@keyframes lpDavCrankSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes lpDavScarf { from { transform: rotate(-5deg) skewX(-8deg); } to { transform: rotate(7deg) skewX(10deg); } }
+@keyframes lpDavBeamPulse { 0%, 100% { opacity: .45; } 50% { opacity: .85; } }
+@keyframes lpDavCloudA { 0%, 100% { transform: translateZ(-78px) translateX(0); } 50% { transform: translateZ(-78px) translateX(-26px); } }
+@keyframes lpDavCloudB { 0%, 100% { transform: translateZ(-60px) translateX(0); } 50% { transform: translateZ(-60px) translateX(22px); } }
+@keyframes lpDavRoadMove { from { background-position-x: 0; } to { background-position-x: -184px; } }
+@keyframes lpDavSmogFade { 0%, 100% { opacity: .35; } 50% { opacity: .12; } }
+@keyframes lpDavFlow { from { stroke-dashoffset: 272; } to { stroke-dashoffset: 0; } }
+@keyframes lpDavRibbonPulse { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes lpDavMistDissolve {
+  0%, 100% { opacity: .15; transform: translateZ(var(--mz, -10px)) translate(0, 0) scale(.85); }
+  50% { opacity: .55; transform: translateZ(var(--mz, -10px)) translate(-16px, -8px) scale(1.12); }
+}
+@keyframes lpDavLeafFloat {
+  0%, 100% { transform: translateZ(var(--z, 40px)) translate(0, 0) rotate(-10deg); }
+  50% { transform: translateZ(var(--z, 40px)) translate(-14px, -14px) rotate(18deg); }
+}
+@keyframes lpDavBubbleRise {
+  0%, 100% { transform: translateZ(var(--z, 50px)) translate(0, 0) scale(.92); }
+  50% { transform: translateZ(var(--z, 50px)) translate(-12px, -22px) scale(1.08); }
+}
+@keyframes lpDavTwinkle {
+  0%, 100% { transform: translateZ(var(--z, 60px)) scale(.7) rotate(0deg); opacity: .35; }
+  50% { transform: translateZ(var(--z, 60px)) scale(1.2) rotate(90deg); opacity: 1; }
+}
+@keyframes lpDavHudFloat {
+  0%, 100% { transform: translateZ(var(--z, 80px)) translateY(0); }
+  50% { transform: translateZ(var(--z, 80px)) translateY(-9px); }
+}
+@keyframes lpDavCoreFloat {
+  0%, 100% { transform: translateZ(var(--z, 74px)) translateY(0); }
+  50% { transform: translateZ(var(--z, 74px)) translateY(-10px); }
+}
+
+/* Inverse kinematics leg tracks (hip->knee->ankle solved on pedal circle, 1.8s cycle) */
+@keyframes lpDavThighN {
+  0% { transform: rotate(-57.02deg); } 8.3333% { transform: rotate(-46.07deg); } 16.6667% { transform: rotate(-36.7deg); }
+  25% { transform: rotate(-33.34deg); } 33.3333% { transform: rotate(-35.79deg); } 41.6667% { transform: rotate(-41.17deg); }
+  50% { transform: rotate(-48.36deg); } 58.3333% { transform: rotate(-56.8deg); } 66.6667% { transform: rotate(-65.16deg); }
+  75% { transform: rotate(-70.78deg); } 83.3333% { transform: rotate(-71.23deg); } 91.6667% { transform: rotate(-66.16deg); }
+  100% { transform: rotate(-57.02deg); }
+}
+@keyframes lpDavShinN {
+  0% { transform: rotate(56.5deg); } 8.3333% { transform: rotate(41.1deg); } 16.6667% { transform: rotate(30.82deg); }
+  25% { transform: rotate(32.92deg); } 33.3333% { transform: rotate(45.52deg); } 41.6667% { transform: rotate(61.34deg); }
+  50% { transform: rotate(76.37deg); } 58.3333% { transform: rotate(88.06deg); } 66.6667% { transform: rotate(94.09deg); }
+  75% { transform: rotate(92.98deg); } 83.3333% { transform: rotate(85.02deg); } 91.6667% { transform: rotate(72.07deg); }
+  100% { transform: rotate(56.5deg); }
+}
+@keyframes lpDavShoeN {
+  0% { transform: rotate(0.52deg); } 8.3333% { transform: rotate(4.97deg); } 16.6667% { transform: rotate(5.88deg); }
+  25% { transform: rotate(0.41deg); } 33.3333% { transform: rotate(-9.74deg); } 41.6667% { transform: rotate(-20.17deg); }
+  50% { transform: rotate(-28.01deg); } 58.3333% { transform: rotate(-31.25deg); } 66.6667% { transform: rotate(-28.93deg); }
+  75% { transform: rotate(-22.19deg); } 83.3333% { transform: rotate(-13.78deg); } 91.6667% { transform: rotate(-5.91deg); }
+  100% { transform: rotate(0.52deg); }
+}
+@keyframes lpDavThighF {
+  0% { transform: rotate(-52.7deg); } 8.3333% { transform: rotate(-61.21deg); } 16.6667% { transform: rotate(-69.42deg); }
+  25% { transform: rotate(-74.58deg); } 33.3333% { transform: rotate(-74.41deg); } 41.6667% { transform: rotate(-68.82deg); }
+  50% { transform: rotate(-59.39deg); } 58.3333% { transform: rotate(-48.49deg); } 66.6667% { transform: rotate(-39.65deg); }
+  75% { transform: rotate(-37.02deg); } 83.3333% { transform: rotate(-39.82deg); } 91.6667% { transform: rotate(-45.37deg); }
+  100% { transform: rotate(-52.7deg); }
+}
+@keyframes lpDavShinF {
+  0% { transform: rotate(78.17deg); } 8.3333% { transform: rotate(89.31deg); } 16.6667% { transform: rotate(94.59deg); }
+  25% { transform: rotate(92.67deg); } 33.3333% { transform: rotate(84.07deg); } 41.6667% { transform: rotate(70.76deg); }
+  50% { transform: rotate(55.14deg); } 58.3333% { transform: rotate(40.14deg); } 66.6667% { transform: rotate(31.07deg); }
+  75% { transform: rotate(34.6deg); } 83.3333% { transform: rotate(47.68deg); } 91.6667% { transform: rotate(63.45deg); }
+  100% { transform: rotate(78.17deg); }
+}
+@keyframes lpDavShoeF {
+  0% { transform: rotate(-25.48deg); } 8.3333% { transform: rotate(-28.1deg); } 16.6667% { transform: rotate(-25.18deg); }
+  25% { transform: rotate(-18.09deg); } 33.3333% { transform: rotate(-9.66deg); } 41.6667% { transform: rotate(-1.94deg); }
+  50% { transform: rotate(4.25deg); } 58.3333% { transform: rotate(8.35deg); } 66.6667% { transform: rotate(8.58deg); }
+  75% { transform: rotate(2.43deg); } 83.3333% { transform: rotate(-7.87deg); } 91.6667% { transform: rotate(-18.08deg); }
+  100% { transform: rotate(-25.48deg); }
+}
